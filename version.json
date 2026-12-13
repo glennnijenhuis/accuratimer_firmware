@@ -1,6 +1,14 @@
 {
 	"firmware": [
 		{
+			"software": "v3.0.1",
+			"hardware": [
+				"v2.2"
+			],
+			"sha256": "e073754538fffc2cee73072fd0851447c81fe6c2d6e65565a4f171853dd1fdaa",
+			"size": 1093696
+		},
+		{
 			"software": "v3.0.0",
 			"hardware": [
 				"v2.2"
@@ -78,7 +86,6 @@
 				"v1.0"
 			]
 		},
-		
 		{
 			"software": "v0.1.1",
 			"hardware": [
