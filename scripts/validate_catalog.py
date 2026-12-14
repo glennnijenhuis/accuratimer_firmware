@@ -9,6 +9,11 @@ entry resolves to a real ESP32 image at that tag, and that the first entry per
 hardware is the newest. Optional `sha256` and `size` fields are verified when
 present.
 
+An optional top-level `beta` list has the same shape. App versions from
+before the beta channel never read it; apps with "Beta firmware" switched on
+offer the newest version from `firmware` and `beta` together. Promote a beta
+to everyone with the "Promote beta" workflow (scripts/promote_beta.py).
+
 Run from a full clone with tags: python3 scripts/validate_catalog.py
 """
 import hashlib
@@ -41,22 +46,11 @@ def tag_exists(tag):
     ).returncode == 0
 
 
-def main():
-    try:
-        with open("version.json", encoding="utf-8") as f:
-            catalog = json.load(f)
-    except (OSError, json.JSONDecodeError) as e:
-        err(f"version.json is not valid JSON: {e}")
-        return
-
-    entries = catalog.get("firmware") if isinstance(catalog, dict) else None
-    if not isinstance(entries, list) or not entries:
-        err('version.json needs a non-empty "firmware" list')
-        return
-
+def validate_entries(entries, list_name):
+    """Check one catalog list. Returns hardware -> [(version tuple, version)], newest first."""
     seen_per_hw = {}  # hardware -> list of (software tuple, software string)
     for i, entry in enumerate(entries):
-        where = f"firmware[{i}]"
+        where = f"{list_name}[{i}]"
         if not isinstance(entry, dict):
             err(f"{where} is not an object")
             continue
@@ -100,7 +94,41 @@ def main():
             if any(v == ver for v, _ in prev):
                 err(f"{where}: {sw} is listed twice for {hw}")
             prev.append((ver, sw))
+    return seen_per_hw
 
+
+def main():
+    try:
+        with open("version.json", encoding="utf-8") as f:
+            catalog = json.load(f)
+    except (OSError, json.JSONDecodeError) as e:
+        err(f"version.json is not valid JSON: {e}")
+        return
+
+    entries = catalog.get("firmware") if isinstance(catalog, dict) else None
+    if not isinstance(entries, list) or not entries:
+        err('version.json needs a non-empty "firmware" list')
+        return
+
+    stable = validate_entries(entries, "firmware")
+
+    beta_entries = catalog.get("beta", [])
+    if not isinstance(beta_entries, list):
+        err('"beta" must be a list when present')
+        beta_entries = []
+    beta = validate_entries(beta_entries, "beta") if beta_entries else {}
+    for hw, versions in sorted(beta.items()):
+        newest_beta = versions[0]
+        newest_stable = stable.get(hw, [None])[0]
+        if newest_stable is not None and newest_beta[0] <= newest_stable[0]:
+            print(
+                f"note: beta {newest_beta[1]} for {hw} is not newer than stable "
+                f"{newest_stable[1]}, so beta testers get {newest_stable[1]}"
+            )
+        else:
+            print(f"{hw}: beta testers get {newest_beta[1]}")
+
+    seen_per_hw = stable
     for hw, versions in sorted(seen_per_hw.items()):
         latest = versions[0][1]
         print(f"{hw}: app offers {latest}")
