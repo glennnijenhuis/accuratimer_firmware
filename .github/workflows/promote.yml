@@ -1,0 +1,47 @@
+name: Promote beta
+
+# Run by hand (Actions → Promote beta → Run workflow) once a beta firmware has
+# proven itself on the beta testers' timers. Moves its entry from "beta" to the
+# top of "firmware" in version.json, so every app offers it. Same tag, same bin:
+# nothing is rebuilt.
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Beta version to give everyone, e.g. 3.1.0"
+        required: true
+
+concurrency:
+  group: catalog
+  cancel-in-progress: false
+
+permissions:
+  contents: write   # commit version.json to main
+
+jobs:
+  promote:
+    name: Promote ${{ inputs.version }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          fetch-depth: 0
+          fetch-tags: true
+      - name: Move the entry
+        env:
+          VERSION: ${{ inputs.version }}
+        run: python3 scripts/promote_beta.py "$VERSION"
+      - name: Validate
+        run: python3 scripts/validate_catalog.py
+      - name: Commit
+        env:
+          VERSION: ${{ inputs.version }}
+        run: |
+          git config user.name "accuratimer-release"
+          git config user.email "accuratimer-release@users.noreply.github.com"
+          git commit -am "Promote v${VERSION#v} from beta to stable"
+          git push origin HEAD:main
+          echo "Promoted v${VERSION#v} to stable." >> "$GITHUB_STEP_SUMMARY"
