@@ -23,3 +23,7 @@ Naast `firmware` kan `version.json` een lijst `beta` hebben, met dezelfde opbouw
 ## BLE-contract
 
 `contract/ble_contract.txt` is wat de timer naar de app stuurt, per racescenario. Het komt uit `accuratimer-ir` (`test_ble_contract`) en de Release-workflow zet het hier bij elke release neer. De app-CI faalt zolang de kopie in de app hiervan afwijkt.
+
+## Protocol
+
+`protocol/protocol.toml` is de gedeelde lijst met BLE-UUID's, foutcodes, capabilities en afstandcodes. Hij komt uit `accuratimer-ir` en de Release-workflow zet hem hier bij elke release neer. De CI van de app en de website faalt zolang hun gegenereerde bestand uit een andere versie komt.
