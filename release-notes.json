@@ -1,6 +1,20 @@
 {
 	"firmware": [
 		{
+			"version": "v3.1.1",
+			"date": "2026-12-16",
+			"nl": [
+				"Koppel je via de app, dan wordt de poort waar je telefoon mee verbonden is altijd Gate A. Eerder konden twee poorten die tegelijk gestart werden van rol wisselen.",
+				"Na het koppelen laat het display zien welke poort het is: GATE A of GATE B.",
+				"Na 1,5 seconde de knop indrukken staat er nu APP OK op het display: de app mag dan een minuut koppelen, ontkoppelen en updaten."
+			],
+			"en": [
+				"When you pair from the app, the gate your phone is connected to always becomes Gate A. Before, two gates started at the same moment could swap roles.",
+				"After pairing the display shows which gate it is: GATE A or GATE B.",
+				"After holding the button for 1.5 seconds the display now says APP OK: the app may then pair, unpair and update for a minute."
+			]
+		},
+		{
 			"version": "v3.1.0",
 			"date": "2026-12-16",
 			"nl": [
