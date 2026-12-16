@@ -1,4 +1,5 @@
 name: Promote beta
+run-name: "Promote ${{ inputs.version }} to stable"
 
 # Run by hand (Actions → Promote beta → Run workflow) once a beta firmware has
 # proven itself on the beta testers' timers. Moves its entry from "beta" to the
