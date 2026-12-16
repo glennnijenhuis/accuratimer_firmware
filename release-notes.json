@@ -1,6 +1,16 @@
 {
 	"firmware": [
 		{
+			"version": "v3.1.2",
+			"date": "2026-12-16",
+			"nl": [
+				"Update je beide poorten tegelijk vanuit de app, dan hoef je na Gate B niet nog een keer de knop van Gate A in te drukken. Gate A gaat binnen 15 minuten vanzelf door met zijn eigen update."
+			],
+			"en": [
+				"When you update both gates from the app, you no longer need to hold Gate A's button again after Gate B. Gate A goes on with its own update by itself within 15 minutes."
+			]
+		},
+		{
 			"version": "v3.1.1",
 			"date": "2026-12-16",
 			"nl": [
