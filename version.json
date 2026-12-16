@@ -101,6 +101,14 @@
 	],
 	"beta": [
 		{
+			"software": "v3.1.2",
+			"hardware": [
+				"v2.2"
+			],
+			"sha256": "41ee5c5122d4dece465e09747de2f37ff21c144d539de75b37b6833d04ba07ef",
+			"size": 1100976
+		},
+		{
 			"software": "v3.1.1",
 			"hardware": [
 				"v2.2"
