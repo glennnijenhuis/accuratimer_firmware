@@ -1,0 +1,26 @@
+{
+	"firmware": [
+		{
+			"version": "v3.1.0",
+			"date": "2026-12-16",
+			"nl": [
+				"De tweede poort loopt nauwkeuriger gelijk met de eerste. Tijden met start en finish op verschillende poorten kloppen daardoor beter.",
+				"Valt de tweede poort weg tijdens een dual 200 m, dan loopt de tijd van de eerste skater gewoon door. De 100 m-tussentijd en reactietijden van die skater staan nu ook in het resultaat.",
+				"Het batterijpercentage klopt beter. Na de batterij-lampjes laat het display ook de spanning zien.",
+				"Een update of koppelen kan alleen als je de knop op de poort 1,5 seconde ingedrukt houdt. Zo kan niemand dat stiekem via Bluetooth doen.",
+				"Gekoppelde poorten reageren niet meer op andere AccuraTimer-sets in de buurt.",
+				"Een paar teksten op het display waren te breed. Die passen nu.",
+				"Let op: een update voor andere hardware wordt geweigerd, en teruggaan naar een versie van vóór 3.1 kan alleen nog via USB."
+			],
+			"en": [
+				"The second gate keeps its clock closer to the first, so times with start and finish on different gates are more accurate.",
+				"If the second gate drops out during a dual 200 m, the first skater's time keeps running. That skater's 100 m split and reaction times are now in the result too.",
+				"The battery percentage is more accurate. After the battery lights, the display also shows the voltage.",
+				"Updating or pairing now needs the button on the gate held for 1.5 seconds, so nobody can do it unnoticed over Bluetooth.",
+				"Paired gates no longer react to other AccuraTimer sets nearby.",
+				"A few display texts were too wide. They fit now.",
+				"Note: an update for other hardware is refused, and going back to a version from before 3.1 now needs USB."
+			]
+		}
+	]
+}

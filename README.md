@@ -27,3 +27,18 @@ Naast `firmware` kan `version.json` een lijst `beta` hebben, met dezelfde opbouw
 ## Protocol
 
 `protocol/protocol.toml` is de gedeelde lijst met BLE-UUID's, foutcodes, capabilities en afstandcodes. Hij komt uit `accuratimer-ir` en de Release-workflow zet hem hier bij elke release neer. De CI van de app en de website faalt zolang hun gegenereerde bestand uit een andere versie komt.
+
+## Release notes ("Wat is nieuw")
+
+`release-notes.json` bevat per firmwareversie een korte lijst wat er nieuw is, in het Nederlands (`nl`) en Engels (`en`), optioneel Spaans (`es`). Nieuwste versie bovenaan:
+
+```json
+{ "version": "v3.2.0", "date": "2027-01-10",
+  "nl": ["Eerste punt.", "Tweede punt."],
+  "en": ["First point.", "Second point."] }
+```
+
+- De app laat de tekst zien bij "Update beschikbaar", de website op accuratimer.com/updates. Beide lezen dit bestand van `main`, dus een tikfout verbeteren kan hier direct, zonder nieuwe app- of website-release.
+- Zet de tekst hier **vóór** je Actions → Release draait. De Release-workflow stopt als de versie nog geen notes heeft, en zet ze in de GitHub Release.
+- Schrijf voor skaters en trainers, niet voor ontwikkelaars: wat merk je op de baan.
+- `python3 scripts/release_notes.py` controleert het bestand (ook in CI). Elke versie vanaf 3.1.0 in `version.json` moet notes hebben.
