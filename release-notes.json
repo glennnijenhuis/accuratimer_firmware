@@ -5,11 +5,13 @@
 			"date": "2026-12-16",
 			"nl": [
 				"Een volle accu staat nu op 100% in de app. Eerder bleef een net opgeladen poort op 87 tot 89% hangen, omdat de spanning daalt zodra de poort aan staat.",
-				"Het accupercentage springt niet meer heen en weer tussen twee waarden, zoals 99 en 100%."
+				"Het accupercentage springt niet meer heen en weer tussen twee waarden, zoals 99 en 100%.",
+				"Eigen afstand met tussentijden: mist Gate B een skater, dan stopt de meting toch na het ingestelde aantal ronden en worden de volgende tussentijden weer gewoon gemeten. Eerder kon de meting te vroeg of een ronde te laat stoppen."
 			],
 			"en": [
 				"A full battery now shows 100% in the app. Before, a freshly charged gate stayed at 87 to 89%, because the voltage drops as soon as the gate is switched on.",
-				"The battery percentage no longer jumps back and forth between two values, such as 99 and 100%."
+				"The battery percentage no longer jumps back and forth between two values, such as 99 and 100%.",
+				"Custom distance with splits: if Gate B misses a skater, timing still stops after the set number of laps and the next splits are measured again. Before, timing could stop too early or one lap late."
 			]
 		},
 		{
