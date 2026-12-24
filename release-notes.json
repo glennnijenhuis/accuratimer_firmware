@@ -4,11 +4,11 @@
 			"version": "v3.2.0",
 			"date": "2026-12-24",
 			"nl": [
-				"De timer onthoudt nu elke keer dat de straal onderbroken wordt, ook als die doorkomst niet meetelt. Na de meting zie je ze in de app onder Doorkomsten.",
+				"De timer onthoudt nu alle doorkomsten van de laatste meting, ook als ze niet meetellen en tot een minuut na de finish. Reed er iemand per ongeluk door de straal, dan kies je in de nieuwste app onder Doorkomsten zelf de echte finish.",
 				"Komt iemand te vroeg door de straal, bijvoorbeeld een voorbijganger, dan loopt de klok door en wacht de timer op de echte doorkomst. Dit werkt met de nieuwste app, bij de vaste afstanden vanaf 100 meter."
 			],
 			"en": [
-				"The timer now remembers every time the beam is broken, also when that crossing does not count. After the run you find them in the app under Crossings.",
+				"The timer now remembers every crossing of the last run, also when it does not count and up to a minute after the finish. If somebody broke the beam by accident, you choose the real finish yourself in the newest app, under Crossings.",
 				"When someone breaks the beam too early, such as a passer-by, the clock runs on and the timer waits for the real crossing. This works with the newest app, for the preset distances from 100 metres."
 			]
 		},
