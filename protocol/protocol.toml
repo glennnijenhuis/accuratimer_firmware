@@ -19,12 +19,16 @@ ota_hw_tag = "OTA refuses images for another hardware version (OTA_WRONG_HW) or 
 last_result = "LAST_RESULT replays the last finish after a BLE drop"
 pairing = "Gate A/B pairing from the app (PAIRING, PAIRING_STATE)"
 dual_200m = "200m DUAL: Gate A and Gate B time one skater each"
+crossing_log = "CROSSING_LOG lists every beam break of the last run; MIN_CROSSING ignores crossings that come too early"
 
 [services]
 stopwatch = "089fb11d-eee7-4d33-9aab-6c716523558e"
 control = "071c7774-aad8-4c18-b9f7-3aac5d0afb74"
 ota = "c8659210-af91-4ad3-a995-a58d6fd26145"
 esp_ota = "d804b643-6ce7-4e81-9f8a-ce0f699085eb"
+# Its own service, created last: the handles of everything above stay the same, so a phone that
+# cached the services of older firmware keeps showing times after an update.
+crossings = "b84ff38d-eb23-4bac-bdef-5408489529a8"
 
 # name = { service, uuid, doc }. The C macro is CHARACTERISTIC_UUID_<NAME>, the Dart
 # constant BleProtocol.char<Name>.
@@ -60,6 +64,8 @@ hw_version = { service = "ota", uuid = "c8659212-af91-4ad3-a995-a58d6fd26145", d
 ota_progress = { service = "ota", uuid = "c8659213-af91-4ad3-a995-a58d6fd26145", doc = "OTA progress %" }
 protocol = { service = "ota", uuid = "c8659214-af91-4ad3-a995-a58d6fd26145", doc = "Read: version|cap,cap,... (firmware 3.1+)" }
 id = { service = "esp_ota", uuid = "d804b644-6ce7-4e81-9f8a-ce0f699085eb", doc = "ESP OTA id" }
+crossing_log = { service = "crossings", uuid = "7188fc37-9b15-4ea9-bf15-34473980a25f", doc = "resultSeq|lost|A0,a9000000,B10100000; (A/B counted, a/b ignored, µs since the start; complete when it ends with ;)" }
+min_crossing = { service = "crossings", uuid = "635ee2d5-f2b3-4101-8edc-3c49f9f0b3a6", doc = "openingMs|lapMs: earliest first and next crossing; write after race_config, which resets it to 0|0 (off)" }
 
 # DEVICE_ERROR codes the firmware sends. The app needs a text for each (deviceError_<CODE>).
 [device_errors]
